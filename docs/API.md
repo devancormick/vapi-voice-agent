@@ -102,9 +102,23 @@ conversation_prompt = prompt_manager.build_conversation_prompt(flow_manager, "He
 
 ### VAPIVoiceAgent Methods
 
+#### Assistant Operations
 - `create_assistant(assistant_data=None)`: Create a VAPI assistant
-- `create_phone_call(assistant_id, phone_number)`: Create a phone call
+- `list_assistants()`: List all assistants
+- `get_assistant(assistant_id)`: Get assistant details
+- `update_assistant(assistant_id, assistant_data)`: Update an assistant
+- `delete_assistant(assistant_id)`: Delete an assistant
+
+#### Phone Number Operations
+- `list_phone_numbers()`: List all phone numbers
+- `get_phone_number(phone_number_id)`: Get phone number details
+
+#### Call Operations
+- `create_phone_call(assistant_id, phone_number_id)`: Create a phone call
 - `get_call_status(call_id)`: Get call status
+- `list_calls()`: List all calls
+
+#### Utility Methods
 - `update_conversation_context(role, content)`: Update conversation context
 - `clear_conversation_context()`: Clear conversation context
 - `close()`: Close the HTTP client
