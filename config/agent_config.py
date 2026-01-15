@@ -24,8 +24,8 @@ class STTConfig(BaseModel):
 
 class TTSConfig(BaseModel):
     """Text-to-Speech configuration."""
-    provider: str = "playht"
-    voice_id: str = "jennifer"
+    provider: str = "vapi"
+    voice_id: str = "Elliot"
     model: str = "PlayHT2.0"
     speed: float = 1.0
     temperature: float = 0.8

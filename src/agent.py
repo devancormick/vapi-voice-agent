@@ -47,35 +47,45 @@ class VAPIVoiceAgent:
             response = self.client.post("/assistant", json=assistant_data)
             response.raise_for_status()
             result = response.json()
-            logger.info(f"Assistant created: {result.get('id')}")
+            logger.info(f"Assistant created successfully: {result.get('id')}")
             return result
         except httpx.HTTPError as e:
             logger.error(f"Failed to create assistant: {e}")
+            if hasattr(e, 'response') and e.response is not None:
+                logger.error(f"Error response: {e.response.text}")
             raise
     
     def _build_default_assistant_config(self) -> Dict[str, Any]:
         """Build default assistant configuration from config."""
-        return {
-            "name": self.config.agent.name,
-            "firstMessage": self.config.agent.first_message,
-            "systemPrompt": self.config.agent.system_prompt,
+        config = {
             "model": {
                 "provider": "openai",
                 "model": self.config.agent.model,
-                "temperature": self.config.agent.temperature
+                "messages": [
+                    {
+                        "role": "system",
+                        "content": self.config.agent.system_prompt
+                    }
+                ]
             },
             "voice": {
-                "provider": self.config.tts.provider,
+                "provider": "vapi",
                 "voiceId": self.config.tts.voice_id
             },
-            "speechToText": {
+            "transcriber": {
                 "provider": self.config.stt.provider,
-                "model": self.config.stt.model,
-                "language": self.config.stt.language
-            },
-            "maxDurationSeconds": self.config.agent.max_duration_seconds,
-            "enableRecording": self.config.agent.enable_recording
+                "model": self.config.stt.model
+            }
         }
+        
+        # Add optional fields if configured
+        if self.config.agent.name:
+            config["name"] = self.config.agent.name
+        
+        if self.config.agent.enable_recording:
+            config["recordingEnabled"] = True
+            
+        return config
     
     def create_phone_call(self, assistant_id: str, phone_number: str) -> Dict[str, Any]:
         """
