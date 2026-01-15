@@ -69,6 +69,27 @@ agent.close()
 See the `examples/` directory for complete examples:
 - `basic_usage.py` - Basic usage example
 - `complete_example.py` - Complete example with all features
+- `conversation_demo.py` - Demo showing how to have a conversation with the agent
+
+### Having a Conversation
+
+To see how the agent handles conversations, run:
+
+```bash
+PYTHONPATH=. python3 examples/conversation_demo.py
+```
+
+This will demonstrate a sample conversation with the agent, showing:
+- User messages
+- Agent responses
+- Conversation state transitions
+- Conversation history
+
+For an interactive conversation (where you can type messages), run:
+
+```bash
+PYTHONPATH=. python3 examples/conversation_demo.py --interactive
+```
 
 ## Configuration
 
