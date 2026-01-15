@@ -3,6 +3,13 @@ Main entry point for the VAPI voice agent.
 """
 import logging
 import sys
+import os
+from pathlib import Path
+
+# Add project root to Python path
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
+
 from src.config_loader import load_config
 from src.agent import VAPIVoiceAgent
 from src.agent_logic import AgentLogic
